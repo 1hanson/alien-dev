@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ── ALIEN DEV design tokens ─────────────────────────── */
+  --background: oklch(0.985 0.002 247.85);
+  --foreground: oklch(0.12 0.01 270);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.01 270);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.01 270);
+
+  --primary: oklch(0.55 0.16 165);
+  --primary-foreground: oklch(0.985 0.002 247.85);
+
+  --secondary: oklch(0.97 0.005 270);
+  --secondary-foreground: oklch(0.24 0.02 270);
+
+  --muted: oklch(0.965 0.004 270);
+  --muted-foreground: oklch(0.5 0.02 270);
+
+  --accent: oklch(0.5 0.19 295);
+  --accent-foreground: oklch(0.985 0.002 247.85);
+
+  --info: oklch(0.55 0.15 235);
+  --info-foreground: oklch(0.985 0.002 247.85);
+
+  --destructive: oklch(0.56 0.2 27);
+  --destructive-foreground: oklch(0.985 0.002 247.85);
+
+  --border: oklch(0.9 0.005 270);
+  --input: oklch(0.9 0.005 270);
+  --ring: oklch(0.55 0.16 165);
+
+  --radius: 0.625rem;
+
+  --glow-neon: 0 0 24px oklch(0.72 0.19 155 / 0.45);
+}
+
+.dark {
+  --background: #080808;
+  --foreground: oklch(0.93 0.004 270);
+
+  --card: #111111;
+  --card-foreground: oklch(0.93 0.004 270);
+
+  --popover: #111111;
+  --popover-foreground: oklch(0.93 0.004 270);
+
+  --primary: oklch(0.78 0.18 155);
+  --primary-foreground: #08110a;
+
+  --secondary: oklch(0.2 0.008 270);
+  --secondary-foreground: oklch(0.86 0.008 270);
+
+  --muted: #171717;
+  --muted-foreground: oklch(0.62 0.015 270);
+
+  --accent: oklch(0.66 0.19 295);
+  --accent-foreground: #0c080f;
+
+  --info: oklch(0.7 0.15 235);
+  --info-foreground: #06090f;
+
+  --destructive: oklch(0.62 0.21 27);
+  --destructive-foreground: oklch(0.985 0.002 247.85);
+
+  --border: oklch(0.28 0.01 270);
+  --input: oklch(0.28 0.01 270);
+  --ring: oklch(0.78 0.18 155);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-alien-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-alien-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-alien-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Visible focus ring for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .neon-glow {
+    box-shadow: var(--glow-neon);
+  }
+}
+
+/* Thin elegant scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Nice prefer-reduced-motion handling for Tailwind/smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
