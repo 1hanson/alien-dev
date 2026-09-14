@@ -6,10 +6,10 @@
 insert into public.site_settings (key, value) values
   ('site_name', 'ALIEN.DEV'),
   ('site_description', 'Hanson Nuertey (ALIEN.DEV) — AI Developer, Web Developer, Prompt Engineer & Designer in Accra, Ghana. I build AI websites and AI UGC ads that sell.'),
-  ('hero_eyebrow', 'Accra, Ghana · Open to remote'),
-  ('hero_title', 'I Build AI Websites & AI UGC Ads That Sell'),
-  ('hero_subtitle', 'Web Dev + Prompt Engineering + Design — for startups & brands. Based in Accra, open to remote.'),
-  ('hero_description', 'AI Developer, Web Developer, Prompt Engineer & Designer. I build modern web applications, create AI solutions, design stunning visuals and turn ideas into digital products.'),
+  ('hero_eyebrow', 'HI, I''M HANSON'),
+  ('hero_title', 'FULL STACK DEVELOPER & CREATIVE BUILDER'),
+  ('hero_subtitle', 'Web Development • AI Solutions • UI/UX • Prompt Engineering'),
+  ('hero_description', 'I build modern websites, web applications, and AI-powered digital solutions. I combine development, design, and AI to turn ideas into functional, engaging digital products.'),
   ('contact_email', 'nuerteyhanson9@gmail.com'),
   ('location', 'Accra, Ghana'),
   ('availability', 'Open to remote'),
@@ -268,6 +268,23 @@ values
     '',
     array['Photoshop', 'Branding'],
     false, 9, true
+  ),
+  (
+    'b1000000-0000-4000-8000-00000000000a',
+    'Glaish',
+    'glaish',
+    'A curated series of bold, brand-focused graphic design visuals created for Glaish.',
+    'A graphic design deliverable for Glaish — a curated series of five visual designs, styled to stay on-brand across digital and print.',
+    'Glaish needed a polished, consistent set of visual assets that could be placed across digital and print without losing brand identity.',
+    'Designed a cohesive image series with consistent styling, tone and framing, prepared for a range of placements.',
+    'A complete set of branded visuals for the Glaish identity, ready to publish.',
+    array['Curated 5-image series', 'Brand-consistent styling', 'Digital & print ready'],
+    'Design',
+    'https://jfpeuecdwnuaucdqznni.supabase.co/storage/v1/object/public/project-images/glaish/1.jpeg',
+    '',
+    '',
+    array['Photoshop', 'Branding'],
+    false, 10, true
   )
 on conflict (id) do nothing;
 
@@ -317,5 +334,21 @@ insert into public.project_images (project_id, image_url, alt_text, display_orde
    'Chow Heaven - promo flyer', 2),
   ('b1000000-0000-4000-8000-000000000009',
    'https://nuerteyhanson9-sys.github.io/alien-developer-portfolio/assets/chow-heaven-flyer-3-opt-B9Sbehux.jpg',
-   'Chow Heaven - combos flyer', 3)
+   'Chow Heaven - combos flyer', 3),
+  -- Glaish gallery
+  ('b1000000-0000-4000-8000-00000000000a',
+   'https://jfpeuecdwnuaucdqznni.supabase.co/storage/v1/object/public/project-images/glaish/1.jpeg',
+   'Glaish — visual 1', 1),
+  ('b1000000-0000-4000-8000-00000000000a',
+   'https://jfpeuecdwnuaucdqznni.supabase.co/storage/v1/object/public/project-images/glaish/2.jpeg',
+   'Glaish — visual 2', 2),
+  ('b1000000-0000-4000-8000-00000000000a',
+   'https://jfpeuecdwnuaucdqznni.supabase.co/storage/v1/object/public/project-images/glaish/3.jpg',
+   'Glaish — visual 3', 3),
+  ('b1000000-0000-4000-8000-00000000000a',
+   'https://jfpeuecdwnuaucdqznni.supabase.co/storage/v1/object/public/project-images/glaish/4.jpg',
+   'Glaish — visual 4', 4),
+  ('b1000000-0000-4000-8000-00000000000a',
+   'https://jfpeuecdwnuaucdqznni.supabase.co/storage/v1/object/public/project-images/glaish/5.jpg',
+   'Glaish — visual 5', 5)
 on conflict (id) do nothing;

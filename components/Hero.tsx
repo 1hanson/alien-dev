@@ -101,41 +101,35 @@ export function Hero({ settings, profile }: HeroProps) {
         >
           <motion.span
             variants={fadeInUp}
-            className="font-mono text-xs uppercase tracking-[0.25em] text-primary"
+            className="font-mono text-xs uppercase tracking-[0.3em] text-primary"
           >
-            ✦ HI, I&apos;M {profile?.name?.split(" ")[0] || "ALIEN DEV"}
+            {settings.hero_eyebrow ||
+              `HI, I'M ${profile?.name?.split(" ")[0] || "ALIEN DEV"}`}
           </motion.span>
 
           <motion.h1
             variants={fadeInUp}
-            className="font-display text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl"
+            className="font-display text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl"
           >
-            {(settings.hero_title || "I Build AI Websites & AI UGC Ads That Sell")
+            {(settings.hero_title || "FULL STACK DEVELOPER & CREATIVE BUILDER")
               .split(" ")
-              .map((word, i, arr) => {
-                const isAccent =
-                  arr.length - i <= 2 && /^[A-Za-z&]+/.test(word) && i > 0
-                return (
-                  <span
-                    key={i}
-                    className={isAccent ? "text-primary" : undefined}
-                  >
-                    {word}{" "}
-                  </span>
-                )
-              })}
+              .map((word, i) => (
+                <span key={i} className={word === "&" ? "text-primary" : undefined}>
+                  {word}{" "}
+                </span>
+              ))}
           </motion.h1>
 
           <motion.p
             variants={fadeInUp}
-            className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
+            className="max-w-xl text-sm font-medium tracking-wide text-primary/90 md:text-base"
           >
             {settings.hero_subtitle}
           </motion.p>
 
           <motion.p
             variants={fadeInUp}
-            className="max-w-xl text-sm leading-relaxed text-muted-foreground"
+            className="max-w-xl text-sm leading-relaxed text-muted-foreground md:text-[15px]"
           >
             {settings.hero_description}
           </motion.p>

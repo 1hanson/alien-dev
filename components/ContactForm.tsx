@@ -137,7 +137,6 @@ export function ContactForm({ settings }: { settings: SiteSettings }) {
             onChange={(e) => setField("name", e.target.value)}
             placeholder="Your name"
             aria-invalid={Boolean(errors.name)}
-            autoFocus
           />
           {errors.name ? (
             <p role="alert" className="text-xs text-destructive">{errors.name}</p>

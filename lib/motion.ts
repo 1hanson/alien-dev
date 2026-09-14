@@ -1,7 +1,7 @@
 import type { Variants } from "framer-motion"
 
 export const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 1, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
@@ -10,7 +10,7 @@ export const fadeInUp: Variants = {
 }
 
 export const fadeIn: Variants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: { opacity: 1, transition: { duration: 0.7, ease: "easeOut" } },
 }
 
@@ -22,7 +22,7 @@ export const staggerContainer: Variants = {
 }
 
 export const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.96 },
+  hidden: { opacity: 1, scale: 0.9 },
   visible: {
     opacity: 1,
     scale: 1,

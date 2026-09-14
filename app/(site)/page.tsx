@@ -27,7 +27,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero settings={settings} profile={profile} />
-      <About settings={settings} profile={profile} skills={skills} />
+      <About settings={settings} profile={profile} />
       <Services services={services} />
       <Skills skills={skills} />
       <Projects projects={projects} />

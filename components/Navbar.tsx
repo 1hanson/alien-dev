@@ -66,7 +66,7 @@ export function Navbar({ siteName }: { siteName?: string }) {
     <>
       {/* Floating navigation */}
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -80, opacity: 1 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={cn(

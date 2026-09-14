@@ -78,7 +78,31 @@ function ThemeInitScript() {
   return (
     <script
       dangerouslySetInnerHTML={{
-        __html: `(function(){try{var t=localStorage.getItem('alien-theme');var d=t==='dark'||(t!=='light');if(d){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.style.colorScheme='light';}}catch(e){}}());`,
+        __html: `(function(){
+  var STORE='alien-theme', EVENT='alien:themechange';
+  function current(){return document.documentElement.classList.contains('dark')?'dark':'light'}
+  function apply(t){
+    var root=document.documentElement;
+    if(t==='dark'){root.classList.add('dark')}else{root.classList.remove('dark')}
+    root.style.colorScheme=t;
+    try{localStorage.setItem(STORE,t)}catch(e){}
+    var i,bs=document.querySelectorAll('[data-theme-toggle]');
+    for(i=0;i<bs.length;i++){bs[i].setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')}
+    try{document.dispatchEvent(new CustomEvent(EVENT,{detail:t}))}catch(e){}
+  }
+  var t=null;
+  try{t=localStorage.getItem(STORE)}catch(e){}
+  if(t!=='light'&&t!=='dark'){t='light'}
+  apply(t);
+  try{document.documentElement.setAttribute('data-diag','inline-ran:'+t)}catch(e){}
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;
+    if(!b)return;
+    e.preventDefault();
+    if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+    apply(current()==='dark'?'light':'dark');
+  },true);
+})();`,
       }}
     />
   )

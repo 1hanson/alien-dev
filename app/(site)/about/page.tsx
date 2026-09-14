@@ -4,6 +4,7 @@ import Link from "next/link"
 import { PageHeader } from "@/components/PageHeader"
 import { SectionHeading } from "@/components/SectionHeading"
 import { Skills } from "@/components/Skills"
+import { WhatIDo } from "@/components/WhatIDo"
 import { getProfile, getSettings, getSkills } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -14,6 +15,13 @@ export const metadata: Metadata = {
 
 export const revalidate = 60
 
+const PROFESSIONAL_TITLE = "FULL STACK DEVELOPER • AI BUILDER • CREATIVE TECHNOLOGIST"
+
+const BIO_PARAGRAPHS = [
+  "I'm Hanson Nuertey, a developer and creative technologist focused on building modern digital products. I work across full-stack web development, AI-powered solutions, prompt engineering, and digital design — combining technical problem-solving with creativity to turn ideas into useful, engaging experiences.",
+  "I'm continuously expanding my skills across software development, databases, AI, and emerging technologies, with a focus on building practical solutions that solve real problems and create meaningful value.",
+]
+
 export default async function AboutPage() {
   const [settings, profile, skills] = await Promise.all([
     getSettings(),
@@ -22,47 +30,34 @@ export default async function AboutPage() {
   ])
 
   const name = profile?.name || settings.site_name
-  const title = profile?.title || ""
-  const bio = profile?.bio ?? ""
 
   return (
     <>
       <PageHeader
         kicker="Who I am"
-        title="ABOUT"
-        description="Short bio, no fluff."
+        title="ABOUT ME"
+        description="Building digital products where technology meets creativity."
       />
 
-      <section className="mx-auto max-w-4xl px-5 pb-20">
+      <section className="mx-auto max-w-4xl px-5 pb-16">
         <div className="border-l-2 border-primary pl-6 md:pl-10">
           <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
             {name}
           </h2>
-          {title ? (
-            <p className="mt-2 font-mono text-xs uppercase tracking-[0.25em] text-primary md:text-sm">
-              {title}
-            </p>
-          ) : null}
+          <p className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-primary md:text-sm">
+            {PROFESSIONAL_TITLE}
+          </p>
           <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
-            {(bio || settings.hero_description).split("\n\n").map((paragraph, i) => (
+            {BIO_PARAGRAPHS.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/projects"
-              className="inline-flex h-11 items-center rounded-md bg-primary px-6 font-mono text-sm uppercase tracking-[0.15em] text-primary-foreground transition-all hover:brightness-110"
-            >
-              See My Work
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex h-11 items-center rounded-md border border-border px-6 font-mono text-sm uppercase tracking-[0.15em] transition-colors hover:border-primary/50 hover:text-primary"
-            >
-              Let&apos;s Talk
-            </Link>
-          </div>
+      <section className="border-t border-border py-16 md:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <WhatIDo linkMode="routes" />
         </div>
       </section>
 
