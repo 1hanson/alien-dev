@@ -336,7 +336,7 @@ insert into public.project_images (project_id, image_url, alt_text, display_orde
    'https://nuerteyhanson9-sys.github.io/alien-developer-portfolio/assets/chow-heaven-flyer-3-opt-B9Sbehux.jpg',
    'Chow Heaven - combos flyer', 3),
   ('b1000000-0000-4000-8000-000000000009',
-   'https://jfpeuecdwnuaucdqznni.supabase.co/storage/v1/object/public/project-images/chow-heaven-flyers/chow-heaven-flyer-2.png',
+   'https://jfpeuecdwnuaucdqznni.supabase.co/storage/v1/object/public/project-images/chow-heaven-flyers/chow-heaven-flyer-2.jpg',
    'Chow Heaven - flyer 2', 4),
   ('b1000000-0000-4000-8000-000000000009',
    'https://jfpeuecdwnuaucdqznni.supabase.co/storage/v1/object/public/project-images/chow-heaven-flyers/chow-heaven-flyer-4.png',
