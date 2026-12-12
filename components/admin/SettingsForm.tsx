@@ -45,7 +45,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         <h2 className="font-display text-lg font-bold tracking-tight">Site identity</h2>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <Field label="Site name">
-            <Input value={form.site_name} onChange={(e) => set("site_name", e.target.value)} placeholder="ALIEN.DEV" />
+            <Input value={form.site_name} onChange={(e) => set("site_name", e.target.value)} placeholder="ALIEN DEV WORKS" />
           </Field>
           <Field label="Site description" className="md:col-span-2">
             <Textarea value={form.site_description} onChange={(e) => set("site_description", e.target.value)} rows={3} />

@@ -8,23 +8,24 @@ interface ServicesProps {
 
 export function Services({ services }: ServicesProps) {
   return (
-    <section id="services" className="bg-[#080808] py-24 text-white md:py-32 dark:border-y dark:border-border">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="services" className="section-block bg-surface-soft/60">
+      <div className="site-shell">
         <SectionHeading
-          kicker="What I offer"
-          title="SERVICES"
-          description="Web development, AI engineering, prompt engineering, graphic design, AI UGC and mobile apps — multipurpose builds for startups and brands."
-          className="text-white [&_h2]:text-white [&_p]:text-zinc-400 [&_span]:text-primary"
+          index="03"
+          kicker="Services"
+          title="Areas of capability"
+          description="These are areas I work in and continue to develop — not claims of established professional service experience."
+          align="left"
         />
 
         {services.length === 0 ? (
-          <p className="text-center font-mono text-sm uppercase tracking-[0.2em] text-zinc-500">
+          <p className="text-center font-mono text-sm uppercase tracking-[0.2em] text-muted-foreground">
             Services coming soon.
           </p>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, i) => (
-              <ServiceCard key={service.id} service={service} index={i} />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, index) => (
+              <ServiceCard key={service.id} service={service} index={index} />
             ))}
           </div>
         )}

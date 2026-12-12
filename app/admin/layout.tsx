@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Admin",
-  description: "ALIEN.DEV content management.",
+  description: "ALIEN DEV WORKS content management.",
   robots: { index: false, follow: false },
 }
 

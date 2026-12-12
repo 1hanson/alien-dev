@@ -56,6 +56,22 @@ export interface ProjectWithImages extends Project {
   images: ProjectImage[];
 }
 
+export type ProjectFilterCategory =
+  | "Software Development"
+  | "Linux & Systems"
+  | "Full Stack & Web"
+  | "Databases"
+  | "Creative Work";
+
+export type ProjectFilter = "All Projects" | ProjectFilterCategory;
+
+export interface ProjectPageMeta {
+  displayCategory: string;
+  filterCategory: ProjectFilterCategory;
+  summary?: string;
+  learning?: string;
+}
+
 export interface Service {
   id: string;
   title: string;
@@ -78,6 +94,48 @@ export interface Skill {
   is_active: boolean;
   created_at: string;
   updated_at: string;
+}
+
+export type SkillEvidenceStatus = "applied" | "developing";
+
+export interface SkillPageItem {
+  name: string;
+  status: SkillEvidenceStatus;
+  emphasis?: boolean;
+}
+
+export interface SkillPageCategory {
+  title: string;
+  icon: string;
+  description: string;
+  featured?: boolean;
+  note?: string;
+  skills: SkillPageItem[];
+}
+
+export interface FeaturedStackItem {
+  name: string;
+  icon: string;
+  description: string;
+  featured?: boolean;
+}
+
+export interface SkillProjectConnection {
+  slug: string;
+  skills: string[];
+}
+
+export type ServicePageBadge = "Core" | "Developing" | "Creative" | "Supporting";
+
+export interface ServicePageCategory {
+  title: string;
+  icon: string;
+  description: string;
+  capabilities: string[];
+  technologies: string[];
+  relatedProjectSlugs?: string[];
+  badge?: ServicePageBadge;
+  note?: string;
 }
 
 export type ContactMessageStatus = "new" | "read" | "replied" | "archived";
@@ -120,31 +178,35 @@ export interface SiteSettings {
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  site_name: "ALIEN.DEV",
+  site_name: "ALIEN DEV WORKS",
   site_description:
-    "Hanson Nuertey (ALIEN.DEV) — AI Developer, Web Developer, Prompt Engineer & Designer in Accra, Ghana. I build AI websites and AI UGC ads that sell.",
-  hero_eyebrow: "Accra, Ghana · Open to remote",
-  hero_title: "I Build AI Websites & AI UGC Ads That Sell",
-  hero_subtitle: "Web Dev + Prompt Engineering + Design — for startups & brands. Based in Accra, open to remote.",
+    "ALIEN DEV WORKS — Hanson Nuertey is a full stack developer, Linux system administrator and Go developer building software, web applications and digital experiences.",
+  hero_eyebrow: "Technology · Systems · Creativity",
+  hero_title: "FULL STACK DEVELOPER | LINUX SYSTEM ADMINISTRATOR | GO DEVELOPER",
+  hero_subtitle: "Building software. Managing systems. Creating digital experiences.",
   hero_description:
-    "AI Developer, Web Developer, Prompt Engineer & Designer. I build modern web applications, create AI solutions, design stunning visuals and turn ideas into digital products.",
+    "I'm a technology enthusiast and developer focused on building modern web applications, developing software with Go, Linux system administration, networking and creative digital solutions. I enjoy solving problems and turning ideas into practical technology.",
   contact_email: "nuerteyhanson9@gmail.com",
   location: "Accra, Ghana",
   availability: "Open to remote",
-  github_url: "https://github.com/nuerteyhanson9-sys",
+  github_url: "https://github.com/1hanson",
   linkedin_url: "https://www.linkedin.com/in/hanson-nuertey-633b053b6",
   x_url: "",
   instagram_url: "",
-  whatsapp_url: "https://wa.me/233509120845?text=Hi%20Hanson!%20I%27d%20like%20to%20work%20with%20you.",
-  resume_url: "",
+  whatsapp_url: "https://wa.me/233509120845",
+  resume_url: "/resume.pdf",
 };
 
 export type ProjectCategory =
   | "Web Development"
-  | "AI / UGC"
-  | "Design"
-  | "Mobile App"
-  | "Data";
+  | "Linux / Bash"
+  | "Linux / System Administration"
+  | "Go"
+  | "Data / PostgreSQL"
+  | "Go / PostgreSQL"
+  | "Creative Design"
+  | "Graphic Design"
+  | "Design";
 
 export interface DashboardStats {
   totalProjects: number;

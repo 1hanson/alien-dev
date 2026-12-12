@@ -8,12 +8,20 @@ import type {
   Skill,
 } from "@/data/types";
 import { DEFAULT_SETTINGS, type ContactMessage } from "@/data/types";
+import {
+  CANONICAL_PROFILE,
+  CANONICAL_PROJECTS,
+  CANONICAL_SERVICES,
+  CANONICAL_SETTINGS_OVERRIDES,
+  CANONICAL_SKILLS,
+} from "@/data/portfolio";
 
 /**
  * Data helpers for the PUBLIC website.
+ *
  * Every helper is defensive: if the database is not configured, or a
- * query fails, it falls back to defaults / empty arrays so pages still
- * build and render (with empty states) instead of crashing.
+ * query fails, it falls back to the curated portfolio content so the site
+ * still renders complete, useful pages instead of empty states.
  */
 
 function envConfigured() {
@@ -24,54 +32,75 @@ function envConfigured() {
 
 /** Read site_settings key/value rows into a typed map merged over defaults. */
 export async function getSettings(): Promise<SiteSettings> {
-  if (!envConfigured()) return DEFAULT_SETTINGS;
+  const stored: Partial<SiteSettings> = {};
 
-  try {
-    const client = createPublicClient();
-    const { data, error } = await client
-      .from("site_settings")
-      .select("key, value");
+  if (envConfigured()) {
+    try {
+      const client = createPublicClient();
+      const { data, error } = await client
+        .from("site_settings")
+        .select("key, value");
 
-    if (error) return DEFAULT_SETTINGS;
-
-    const map = new Map<string, string>();
-    for (const row of data ?? []) {
-      if (row.key && row.value) map.set(row.key, row.value);
-    }
-
-    const merged: SiteSettings = { ...DEFAULT_SETTINGS };
-    for (const key of Object.keys(merged) as (keyof SiteSettings)[]) {
-      const value = map.get(key);
-      if (value !== undefined) {
-        (merged as unknown as Record<string, string>)[key] = value;
+      if (!error) {
+        const map = new Map<string, string>();
+        for (const row of data ?? []) {
+          if (row.key && row.value) map.set(row.key, row.value);
+        }
+        for (const key of Object.keys(DEFAULT_SETTINGS) as (keyof SiteSettings)[]) {
+          const value = map.get(key);
+          if (value !== undefined) {
+            (stored as unknown as Record<string, string>)[key] = value;
+          }
+        }
       }
+    } catch {
+      // Keep the curated defaults below.
     }
-    return merged;
-  } catch {
-    return DEFAULT_SETTINGS;
   }
+
+  return {
+    ...DEFAULT_SETTINGS,
+    ...stored,
+    ...CANONICAL_SETTINGS_OVERRIDES,
+  };
 }
 
-/** Get the public profile (first row of the profiles table). */
+/** Get the public profile, falling back to the curated portfolio profile. */
 export async function getProfile(): Promise<Profile | null> {
-  if (!envConfigured()) return null;
+  if (envConfigured()) {
+    try {
+      const client = createPublicClient();
+      const { data, error } = await client
+        .from("profiles")
+        .select("*")
+        .limit(1)
+        .maybeSingle();
 
-  try {
-    const client = createPublicClient();
-    const { data, error } = await client
-      .from("profiles")
-      .select("*")
-      .limit(1)
-      .maybeSingle();
-
-    if (error) return null;
-    return data;
-  } catch {
-    return null;
+      if (!error && data) {
+        return {
+          ...CANONICAL_PROFILE,
+          ...(data as Partial<Profile>),
+          name: (data as Partial<Profile>).name || CANONICAL_PROFILE.name,
+          title: CANONICAL_PROFILE.title,
+          bio: CANONICAL_PROFILE.bio,
+          email: (data as Partial<Profile>).email || CANONICAL_PROFILE.email,
+          location: (data as Partial<Profile>).location || CANONICAL_PROFILE.location,
+          github_url: CANONICAL_PROFILE.github_url,
+          linkedin_url: CANONICAL_PROFILE.linkedin_url,
+          profile_image_url:
+            (data as Partial<Profile>).profile_image_url ||
+            CANONICAL_PROFILE.profile_image_url,
+        };
+      }
+    } catch {
+      // Return the curated profile below.
+    }
   }
+
+  return CANONICAL_PROFILE;
 }
 
-export async function getProjects(): Promise<Project[]> {
+async function getStoredProjects(): Promise<Project[]> {
   if (!envConfigured()) return [];
 
   try {
@@ -89,49 +118,36 @@ export async function getProjects(): Promise<Project[]> {
   }
 }
 
+export async function getProjects(): Promise<Project[]> {
+  const stored = await getStoredProjects();
+  const knownSlugs = new Set(CANONICAL_PROJECTS.map((project) => project.slug));
+  const extra = stored
+    .filter((project) => project.slug && !knownSlugs.has(project.slug))
+    .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0));
+
+  return [...CANONICAL_PROJECTS, ...extra];
+}
+
 export async function getFeaturedProjects(): Promise<Project[]> {
   const projects = await getProjects();
   return projects.filter((p) => p.featured).concat(projects.filter((p) => !p.featured));
 }
 
+/** The public services list is curated and intentionally excludes experience claims. */
 export async function getServices(): Promise<Service[]> {
-  if (!envConfigured()) return [];
-
-  try {
-    const client = createPublicClient();
-    const { data, error } = await client
-      .from("services")
-      .select("*")
-      .eq("is_active", true)
-      .order("display_order", { ascending: true });
-
-    if (error) return [];
-    return (data ?? []) as Service[];
-  } catch {
-    return [];
-  }
+  return CANONICAL_SERVICES;
 }
 
+/** The public skills list is curated and intentionally excludes confidence claims. */
 export async function getSkills(): Promise<Skill[]> {
-  if (!envConfigured()) return [];
-
-  try {
-    const client = createPublicClient();
-    const { data, error } = await client
-      .from("skills")
-      .select("*")
-      .eq("is_active", true)
-      .order("display_order", { ascending: true });
-
-    if (error) return [];
-    return (data ?? []) as Skill[];
-  } catch {
-    return [];
-  }
+  return CANONICAL_SKILLS;
 }
 
-export async function getProjectBySlug(slug: string): Promise<ProjectWithImages | null> {
-  if (!envConfigured()) return null;
+async function findProject(slug: string): Promise<ProjectWithImages | null> {
+  const local = CANONICAL_PROJECTS.find((project) => project.slug === slug)
+  if (local) return { ...local, images: [] }
+
+  if (!envConfigured()) return null
 
   try {
     const client = createPublicClient();
@@ -142,8 +158,7 @@ export async function getProjectBySlug(slug: string): Promise<ProjectWithImages 
       .eq("is_active", true)
       .maybeSingle();
 
-    if (error) return null;
-    if (!data) return null;
+    if (error || !data) return null;
 
     const { project_images, ...project } = data as unknown as {
       project_images: ProjectWithImages["images"];
@@ -155,21 +170,13 @@ export async function getProjectBySlug(slug: string): Promise<ProjectWithImages 
   }
 }
 
+export async function getProjectBySlug(slug: string): Promise<ProjectWithImages | null> {
+  return findProject(slug);
+}
+
 export async function getAllProjectSlugs(): Promise<string[]> {
-  if (!envConfigured()) return [];
-
-  try {
-    const client = createPublicClient();
-    const { data, error } = await client
-      .from("projects")
-      .select("slug")
-      .eq("is_active", true);
-
-    if (error) return [];
-    return (data ?? []).map((row) => row.slug as string);
-  } catch {
-    return [];
-  }
+  const projects = await getProjects();
+  return projects.map((project) => project.slug)
 }
 
 export async function getNewestMessages(): Promise<ContactMessage[]> {

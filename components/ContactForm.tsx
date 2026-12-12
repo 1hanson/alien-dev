@@ -172,7 +172,7 @@ export function ContactForm({ settings }: { settings: SiteSettings }) {
           name="subject"
           value={form.subject}
           onChange={(e) => setField("subject", e.target.value)}
-          placeholder="e.g. Website project, AI UGC ad, design"
+          placeholder="e.g. Website, Go tool, Linux admin, design"
           aria-invalid={Boolean(errors.subject)}
         />
         {errors.subject ? (
@@ -190,7 +190,7 @@ export function ContactForm({ settings }: { settings: SiteSettings }) {
           rows={5}
           value={form.message}
           onChange={(e) => setField("message", e.target.value)}
-          placeholder="Tell me about your project — websites, AI UGC or design."
+          placeholder="Tell me about your project — web, Go, Linux or design."
           aria-invalid={Boolean(errors.message)}
         />
         {errors.message ? (

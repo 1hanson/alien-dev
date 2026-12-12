@@ -1,81 +1,71 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 
+import { AboutContent } from "@/components/AboutContent"
 import { PageHeader } from "@/components/PageHeader"
 import { SectionHeading } from "@/components/SectionHeading"
-import { Skills } from "@/components/Skills"
-import { WhatIDo } from "@/components/WhatIDo"
-import { getProfile, getSettings, getSkills } from "@/lib/site"
+import { BRAND_NAME, SOCIAL_IMAGE } from "@/data/portfolio"
+import { getProfile, getSettings } from "@/lib/site"
+
+const DESCRIPTION =
+  "About Hanson Nuertey of ALIEN DEV WORKS: full stack developer, Linux system administrator and Go developer working across software, networking, infrastructure and cloud fundamentals."
 
 export const metadata: Metadata = {
   title: "About — Hanson Nuertey",
-  description:
-    "Hanson Nuertey (ALIEN.DEV) — BIT student and multidisciplinary builder based in Accra, Ghana: AI development, prompt engineering, web builds and visual design.",
+  description: DESCRIPTION,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    url: "/about",
+    siteName: BRAND_NAME,
+    locale: "en_US",
+    title: `About — Hanson Nuertey | ${BRAND_NAME}`,
+    description: DESCRIPTION,
+    images: [SOCIAL_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About — Hanson Nuertey | ${BRAND_NAME}`,
+    description: DESCRIPTION,
+    images: [SOCIAL_IMAGE.url],
+  },
 }
 
 export const revalidate = 60
 
-const PROFESSIONAL_TITLE = "FULL STACK DEVELOPER • AI BUILDER • CREATIVE TECHNOLOGIST"
-
-const BIO_PARAGRAPHS = [
-  "I'm Hanson Nuertey, a developer and creative technologist focused on building modern digital products. I work across full-stack web development, AI-powered solutions, prompt engineering, and digital design — combining technical problem-solving with creativity to turn ideas into useful, engaging experiences.",
-  "I'm continuously expanding my skills across software development, databases, AI, and emerging technologies, with a focus on building practical solutions that solve real problems and create meaningful value.",
-]
-
 export default async function AboutPage() {
-  const [settings, profile, skills] = await Promise.all([
-    getSettings(),
-    getProfile(),
-    getSkills(),
-  ])
+  const [settings, profile] = await Promise.all([getSettings(), getProfile()])
 
-  const name = profile?.name || settings.site_name
+  const name = profile?.name || "Hanson Nuertey"
+  const location = profile?.location || settings.location || "Accra, Ghana"
+  const availability = profile?.availability_status || settings.availability || "Open to remote"
 
   return (
     <>
       <PageHeader
         kicker="Who I am"
         title="ABOUT ME"
-        description="Building digital products where technology meets creativity."
+        description="Building software. Managing systems. Creating digital experiences."
       />
 
-      <section className="mx-auto max-w-4xl px-5 pb-16">
-        <div className="border-l-2 border-primary pl-6 md:pl-10">
-          <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-            {name}
-          </h2>
-          <p className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-primary md:text-sm">
-            {PROFESSIONAL_TITLE}
-          </p>
-          <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
-            {BIO_PARAGRAPHS.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AboutContent name={name} location={location} availability={availability} />
 
-      <section className="border-t border-border py-16 md:py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <WhatIDo linkMode="routes" />
-        </div>
-      </section>
-
-      <Skills skills={skills} />
-
-      <section className="border-t border-border py-20">
-        <div className="mx-auto max-w-4xl px-5 text-center">
+      <section className="section-block py-16 md:py-20">
+        <div className="site-shell text-center">
           <SectionHeading
-            kicker="What I offer"
-            title="Ready to work together?"
-            description="Websites, AI UGC, prompt engineering and design — from a single flyer to a full product."
+            kicker="Continue"
+            title="Explore the work behind the approach"
+            description="Projects, services and technical areas built around software, Linux systems and infrastructure."
           />
-          <Link
-            href="/services"
-            className="inline-flex h-11 items-center rounded-md border border-border px-7 font-mono text-sm uppercase tracking-[0.15em] transition-colors hover:border-primary/50 hover:text-primary"
-          >
-            View services
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link href="/projects" className="action-primary">
+              View projects <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/services" className="action-secondary">
+              View services <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </>

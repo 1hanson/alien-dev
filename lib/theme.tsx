@@ -4,10 +4,10 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react"
+import { MotionConfig } from "framer-motion"
 
 type Theme = "light" | "dark"
 
@@ -27,17 +27,6 @@ function currentTheme(): Theme {
   return document.documentElement.classList.contains("dark") ? "dark" : "light"
 }
 
-function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light"
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (stored === "light" || stored === "dark") return stored
-  } catch {
-    // ignore storage failures
-  }
-  return "light"
-}
-
 function applyTheme(theme: Theme) {
   const root = document.documentElement
   if (theme === "dark") root.classList.add("dark")
@@ -50,37 +39,38 @@ function applyTheme(theme: Theme) {
   }
 }
 
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener(THEME_EVENT, onStoreChange)
+  return () => window.removeEventListener(THEME_EVENT, onStoreChange)
+}
+
+function getServerSnapshot(): Theme {
+  return "light"
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme)
+  // The inline boot script applies the saved theme before hydration. Reading
+  // the document class keeps React's toggle label in sync after reload without
+  // causing a hydration mismatch.
+  const theme = useSyncExternalStore(subscribe, currentTheme, getServerSnapshot)
 
-  useEffect(() => {
-    const onThemeChange = (e: Event) => {
-      const detail = (e as CustomEvent).detail as Theme | undefined
-      setThemeState(detail === "light" || detail === "dark" ? detail : currentTheme())
-    }
-    window.addEventListener(THEME_EVENT, onThemeChange)
-    applyTheme(theme)
-    return () => window.removeEventListener(THEME_EVENT, onThemeChange)
-  }, [theme])
+  const setTheme = useCallback((next: Theme) => {
+    applyTheme(next)
+    window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: next }))
+  }, [])
 
-  const setTheme = useCallback(
-    (next: Theme) => {
-      applyTheme(next)
-      setThemeState(next)
-    },
-    []
-  )
   const toggleTheme = useCallback(() => {
     const next = currentTheme() === "dark" ? "light" : "dark"
     applyTheme(next)
     window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: next }))
-    setThemeState(next)
   }, [])
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+        {children}
+      </ThemeContext.Provider>
+    </MotionConfig>
   )
 }
 

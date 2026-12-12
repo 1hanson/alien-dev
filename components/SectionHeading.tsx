@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 
 interface SectionHeadingProps {
   kicker?: string
+  index?: string
   title: string
   description?: string
   align?: "left" | "center"
@@ -15,6 +16,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({
   kicker,
+  index,
   title,
   description,
   align = "center",
@@ -27,22 +29,20 @@ export function SectionHeading({
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
       className={cn(
-        "mb-12 flex flex-col gap-4 md:mb-16",
+        "mb-12 flex flex-col gap-4 md:mb-14",
         align === "center" && "items-center text-center",
         className
       )}
     >
-      {kicker ? (
-        <motion.span
-          variants={fadeInUp}
-          className="font-mono text-xs uppercase tracking-[0.25em] text-primary"
-        >
+      {kicker || index ? (
+        <motion.span variants={fadeInUp} className="eyebrow flex items-center gap-3">
+          {index ? <span className="text-muted-foreground">{index} /</span> : null}
           {kicker}
         </motion.span>
       ) : null}
       <motion.h2
         variants={fadeInUp}
-        className="font-display text-balance text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl"
+        className="font-display text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-[2.75rem] md:leading-[1.1]"
       >
         {title}
       </motion.h2>

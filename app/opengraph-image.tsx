@@ -1,8 +1,10 @@
 import { ImageResponse } from "next/og"
 
+import { BRAND_NAME } from "@/data/portfolio"
+
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
-export const alt = "ALIEN.DEV — AI Developer & Designer"
+export const alt = `${BRAND_NAME} — Hanson Nuertey`
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -15,7 +17,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "center",
-          backgroundColor: "#080808",
+          backgroundColor: "#121417",
           padding: "80px",
           fontFamily: "sans-serif",
         }}
@@ -25,34 +27,44 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             gap: 24,
-            fontSize: 32,
-            color: "#4ade80",
-            letterSpacing: 8,
+            fontSize: 28,
+            color: "#7bdca4",
+            letterSpacing: 7,
             textTransform: "uppercase",
           }}
         >
-          ✦ Accra, Ghana · Open to remote
+          Accra, Ghana · Open to remote
         </div>
         <div
           style={{
-            fontSize: 64,
+            fontSize: 58,
             fontWeight: 800,
-            color: "#f5f5f5",
-            maxWidth: 900,
-            lineHeight: 1.1,
-            marginTop: 24,
+            color: "#f5f5f4",
+            maxWidth: 1000,
+            lineHeight: 1.12,
+            marginTop: 28,
           }}
         >
-          AI Websites & AI UGC Ads That Sell
+          FULL STACK DEVELOPER | LINUX SYSTEM ADMINISTRATOR | GO DEVELOPER
         </div>
         <div
           style={{
             fontSize: 28,
-            color: "#9ca3af",
-            marginTop: 20,
+            color: "#a8aba5",
+            marginTop: 22,
           }}
         >
-          Web Dev + Prompt Engineering + Design — by Hanson Nuertey (ALIEN.DEV)
+          Building software. Managing systems. Creating digital experiences.
+        </div>
+        <div
+          style={{
+            fontSize: 24,
+            color: "#7bdca4",
+            marginTop: 34,
+            letterSpacing: 5,
+          }}
+        >
+          {BRAND_NAME}
         </div>
       </div>
     ),

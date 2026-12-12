@@ -218,7 +218,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
                 required
               />
             </Field>
-            <Field label="Category" hint="e.g. Web Development, AI / UGC, Design, Mobile App">
+            <Field label="Category" hint="e.g. Web Development, Linux / Bash, Go, Data / PostgreSQL, Design">
               <Input
                 value={form.category}
                 onChange={(e) => set("category", e.target.value)}
@@ -238,10 +238,13 @@ export function ProjectForm({ project }: ProjectFormProps) {
 
         <datalist id="project-categories">
           <option value="Web Development" />
-          <option value="AI / UGC" />
-          <option value="Design" />
-          <option value="Mobile App" />
-          <option value="Data" />
+          <option value="Linux / Bash" />
+          <option value="Linux / System Administration" />
+          <option value="Go" />
+          <option value="Data / PostgreSQL" />
+          <option value="Go / PostgreSQL" />
+          <option value="Creative Design" />
+          <option value="Graphic Design" />
         </datalist>
 
         <div className="space-y-5 md:col-span-2">
@@ -274,7 +277,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
                 placeholder="https://… (or pick from gallery below)"
               />
             </Field>
-            <Field label="Live URL" hint="Website, .mp4 UGC ad or .apk download.">
+            <Field label="Live URL" hint="Website, demo video or .apk download.">
               <Input
                 value={form.live_url}
                 onChange={(e) => set("live_url", e.target.value)}

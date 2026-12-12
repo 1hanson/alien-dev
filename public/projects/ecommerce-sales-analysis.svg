@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="E-commerce Sales Analysis project cover">
+  <rect width="800" height="500" fill="#0c1110"/>
+  <g stroke="#1b332e" stroke-width="1">
+    <path d="M0 100h800M0 200h800M0 300h800M0 400h800"/>
+    <path d="M100 0v500M200 0v500M300 0v500M400 0v500M500 0v500M600 0v500M700 0v500"/>
+  </g>
+  <rect x="96" y="76" width="608" height="348" rx="18" fill="#101b18" stroke="#275046" stroke-width="2"/>
+  <g fill="#34d399" font-family="ui-monospace, monospace" font-size="17">
+    <text x="130" y="124">SELECT</text>
+    <text x="150" y="154">category,</text>
+    <text x="150" y="184">SUM(revenue) AS total</text>
+    <text x="130" y="214">FROM sales</text>
+    <text x="130" y="244">GROUP BY category</text>
+    <text x="130" y="274">ORDER BY total DESC;</text>
+  </g>
+  <g fill="#34d399" opacity="0.85">
+    <rect x="130" y="320" width="86" height="64" rx="4"/>
+    <rect x="236" y="300" width="86" height="84" rx="4" opacity="0.75"/>
+    <rect x="342" y="326" width="86" height="58" rx="4" opacity="0.6"/>
+    <rect x="448" y="284" width="86" height="100" rx="4" opacity="0.45"/>
+    <rect x="554" y="310" width="86" height="74" rx="4" opacity="0.3"/>
+  </g>
+  <text x="130" y="410" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="13" letter-spacing="3">POSTGRESQL / SQL / DATA</text>
+</svg>

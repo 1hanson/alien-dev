@@ -1,15 +1,16 @@
 import type { MetadataRoute } from "next"
 
+import { BRAND_NAME, SITE_DESCRIPTION } from "@/data/portfolio"
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ALIEN.DEV — Hanson Nuertey",
-    short_name: "ALIEN.DEV",
-    description:
-      "AI Developer, Web Developer, Prompt Engineer & Designer. I build AI websites and AI UGC ads that sell.",
+    name: `${BRAND_NAME} — Hanson Nuertey`,
+    short_name: BRAND_NAME,
+    description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
-    background_color: "#080808",
-    theme_color: "#080808",
+    background_color: "#fafaf8",
+    theme_color: "#1a1a1f",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
     ],

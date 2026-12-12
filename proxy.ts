@@ -1,35 +1,68 @@
+import { createServerClient } from "@supabase/ssr"
 import { type NextRequest, NextResponse } from "next/server"
 
 const LOGIN = "/admin/login"
 
-export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl
+function redirectToLogin(request: NextRequest) {
+  return NextResponse.redirect(new URL(LOGIN, request.url))
+}
 
-  if (pathname === LOGIN) {
-    // If already logged in, send to dashboard instead of staying on login.
-    const hasCookie = request.cookies.getAll().some((c) => c.name.startsWith("sb-"))
-    if (hasCookie) {
-      return NextResponse.redirect(new URL("/admin", request.url))
-    }
-    return NextResponse.next()
-  }
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl
 
   if (!pathname.startsWith("/admin")) {
     return NextResponse.next()
   }
 
-  const hasCookie = request.cookies.getAll().some((c) => c.name.startsWith("sb-"))
-  if (!hasCookie) {
-    return NextResponse.redirect(new URL(LOGIN, request.url))
+  // The login page must remain reachable even when a stale or malformed
+  // Supabase cookie is present. Redirecting authenticated users away from
+  // this page caused an /admin <-> /admin/login loop for non-admin sessions.
+  if (pathname === LOGIN) {
+    return NextResponse.next()
   }
 
-  return NextResponse.next()
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  if (!url || !anonKey) {
+    return redirectToLogin(request)
+  }
+
+  let response = NextResponse.next({ request })
+
+  try {
+    const supabase = createServerClient(url, anonKey, {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll()
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
+          response = NextResponse.next({ request })
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options)
+          )
+        },
+      },
+    })
+
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser()
+
+    if (error || !user) {
+      return redirectToLogin(request)
+    }
+
+    return response
+  } catch {
+    // A network error, invalid cookie payload, or expired session must fail
+    // closed without creating a redirect loop.
+    return redirectToLogin(request)
+  }
 }
 
 export const config = {
-  matcher: [
-    "/admin/:path*",
-    // Exclude non-page paths so CSS, JS and images still load through.
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\.png$).*)",
-  ],
+  matcher: ["/admin/:path*"],
 }

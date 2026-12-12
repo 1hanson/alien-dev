@@ -6,7 +6,7 @@ import { AdminLoginForm } from "@/components/admin/AdminLoginForm"
 
 export const metadata: Metadata = {
   title: "Admin login",
-  description: "Sign in to manage ALIEN.DEV content.",
+  description: "Sign in to manage ALIEN DEV WORKS content.",
 }
 
 export default function AdminLoginPage() {
@@ -18,7 +18,7 @@ export default function AdminLoginPage() {
             <AlienArtRibbon className="h-8 w-8" />
           </span>
           <div className="text-center">
-            <h1 className="font-display text-2xl font-bold tracking-tight">ALIEN.DEV</h1>
+            <h1 className="font-display text-2xl font-bold tracking-tight">ALIEN DEV WORKS</h1>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
               Admin Login
             </p>

@@ -1,66 +1,75 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google"
+import localFont from "next/font/local"
 
 import { Toaster } from "@/components/Toaster"
+import { BRAND_NAME, SITE_DESCRIPTION } from "@/data/portfolio"
 import { ThemeProvider } from "@/lib/theme"
 import "@/app/globals.css"
 
-const body = Inter({
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
   variable: "--font-alien-body",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 })
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
+const display = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
+  weight: "300 700",
+  style: "normal",
+  display: "swap",
   variable: "--font-alien-display",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 })
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "100 800",
+  style: "normal",
+  display: "swap",
   variable: "--font-alien-mono",
   fallback: ["ui-monospace", "monospace"],
 })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alien-dev.vercel.app"
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alien-dev-seven.vercel.app"
+const TITLE =
+  "Hanson Nuertey — Full Stack Developer, Linux System Administrator & Go Developer"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Hanson — AI Developer & Designer | Websites & UGC",
-    template: "%s — ALIEN.DEV",
+    default: `${BRAND_NAME} — Hanson Nuertey`,
+    template: `%s | ${BRAND_NAME}`,
   },
-  description:
-    "Hanson Nuertey (ALIEN.DEV) — AI Developer, Web Developer, Prompt Engineer & Designer in Accra, Ghana. I build AI websites and AI UGC ads that sell.",
+  description: SITE_DESCRIPTION,
   keywords: [
     "Hanson Nuertey",
-    "alien.dev",
-    "AI developer",
-    "web developer",
-    "prompt engineer",
+    "ALIEN DEV WORKS",
+    "full stack developer",
+    "Linux system administrator",
+    "Go developer",
+    "software developer",
+    "networking",
     "graphic designer",
-    "AI UGC creator",
-    "mobile app developer",
-    "Ghana developer",
-    "Accra",
+    "prompt engineer",
+    "Accra Ghana developer",
   ],
   creator: "Hanson Nuertey",
   authors: [{ name: "Hanson Nuertey", url: SITE_URL }],
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "ALIEN.DEV",
-    title: "Hanson — AI Developer & Designer | Websites & UGC",
-    description:
-      "I build AI websites & AI UGC ads that sell. Web Dev + Prompt Engineering + Design for startups & brands. Based in Accra, open to remote.",
+    siteName: BRAND_NAME,
+    title: TITLE,
+    description: SITE_DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hanson — AI Developer & Designer | Websites & UGC",
-    description:
-      "I build AI websites & AI UGC ads that sell. Based in Accra, open to remote.",
+    title: TITLE,
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,
@@ -69,7 +78,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1a1f" },
+  ],
   width: "device-width",
   initialScale: 1,
 }
@@ -94,7 +106,6 @@ function ThemeInitScript() {
   try{t=localStorage.getItem(STORE)}catch(e){}
   if(t!=='light'&&t!=='dark'){t='light'}
   apply(t);
-  try{document.documentElement.setAttribute('data-diag','inline-ran:'+t)}catch(e){}
   document.addEventListener('click',function(e){
     var b=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;
     if(!b)return;

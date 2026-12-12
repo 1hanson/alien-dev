@@ -61,7 +61,7 @@ export function ProfileForm({ profile }: { profile: Profile | null }) {
             <Input value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="Hanson Nuertey" />
           </Field>
           <Field label="Title / role tagline">
-            <Input value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="AI Developer, Web Developer, Prompt Engineer & Designer" />
+            <Input value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="Full Stack Developer & Linux System Administrator" />
           </Field>
           <Field label="Location" className="md:col-span-1">
             <Input value={form.location} onChange={(e) => set("location", e.target.value)} placeholder="Accra, Ghana" />
@@ -72,7 +72,7 @@ export function ProfileForm({ profile }: { profile: Profile | null }) {
           <Field label="Email">
             <Input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="you@example.com" />
           </Field>
-          <Field label="Profile image URL" hint="Leave empty to show the ALIEN.DEV illustration.">
+          <Field label="Profile image URL" hint="Leave empty to show the ALIEN DEV WORKS illustration.">
             <Input value={form.profile_image_url} onChange={(e) => set("profile_image_url", e.target.value)} placeholder="https://…" />
           </Field>
         </div>

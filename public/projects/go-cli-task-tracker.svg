@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Go CLI Task Tracker project cover">
+  <rect width="800" height="500" fill="#0b1114"/>
+  <g stroke="#16313b" stroke-width="1">
+    <path d="M0 100h800M0 200h800M0 300h800M0 400h800"/>
+    <path d="M100 0v500M200 0v500M300 0v500M400 0v500M500 0v500M600 0v500M700 0v500"/>
+  </g>
+  <rect x="110" y="72" width="580" height="356" rx="18" fill="#0d1a1f" stroke="#235062" stroke-width="2"/>
+  <text x="146" y="126" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="20" font-weight="700">WELCOME TO GOTASK!</text>
+  <text x="146" y="158" fill="#4b8b9c" font-family="ui-monospace, monospace" font-size="14">Your Personal Command-Line Task Manager.</text>
+  <g fill="#a5f3fc" font-family="ui-monospace, monospace" font-size="16">
+    <text x="146" y="204">1. Add task</text>
+    <text x="146" y="234">2. View tasks</text>
+    <text x="146" y="264">3. Complete task</text>
+    <text x="146" y="294">4. Delete task</text>
+    <text x="146" y="324">5. Exit</text>
+  </g>
+  <text x="146" y="374" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="24">go run main.go_</text>
+  <text x="146" y="406" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="13" letter-spacing="3">GO / CLI / TERMINAL</text>
+</svg>

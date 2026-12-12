@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="BIT CLASH project cover">
+  <rect width="800" height="500" fill="#0d1015"/>
+  <circle cx="400" cy="250" r="190" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="400" cy="250" r="140" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="8 12"/>
+  <path d="M400 130 500 250 400 370 300 250Z" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <path d="M400 160 470 250 400 340 330 250Z" fill="#0f172a" stroke="#22c55e" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="400" y="234" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="800" text-anchor="middle" letter-spacing="2">BIT CLASH</text>
+  <text x="400" y="272" fill="#86efac" font-family="ui-monospace, monospace" font-size="15" text-anchor="middle" letter-spacing="5">TOURNAMENT PLATFORM</text>
+  <text x="400" y="404" fill="#64748b" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" letter-spacing="3">GO / POSTGRESQL / JAVASCRIPT</text>
+</svg>

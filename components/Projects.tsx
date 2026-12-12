@@ -1,56 +1,88 @@
 "use client"
 
+import { useMemo, useState } from "react"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 
 import { ProjectCard } from "@/components/ProjectCard"
 import { SectionHeading } from "@/components/SectionHeading"
-import { fadeInUp } from "@/lib/motion"
 import type { Project } from "@/data/types"
+import { cn } from "@/lib/utils"
 
 interface ProjectsProps {
   projects: Project[]
 }
 
+type Filter = "All" | "Systems & Go" | "Web" | "Design"
+
+const FILTERS: Filter[] = ["All", "Systems & Go", "Web", "Design"]
+
+function matchesFilter(project: Project, filter: Filter) {
+  if (filter === "All") return true
+  const category = project.category ?? ""
+  if (filter === "Systems & Go") {
+    return /linux|go|data|postgres|sql/i.test(category) ||
+      (project.technologies ?? []).some((tech) => /go|linux|bash|sql|postgres/i.test(tech))
+  }
+  if (filter === "Web") return /web/i.test(category)
+  return /design/i.test(category)
+}
+
 export function Projects({ projects }: ProjectsProps) {
-  const featured = projects.slice(0, 6)
+  const [filter, setFilter] = useState<Filter>("All")
+  const visible = useMemo(
+    () => projects.filter((project) => matchesFilter(project, filter)).slice(0, 9),
+    [projects, filter]
+  )
 
   return (
-    <section id="projects" className="border-t border-border py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="projects" className="section-block">
+      <div className="site-shell">
         <SectionHeading
-          kicker="Selected work"
-          title="SITES, APPS & AI UGC"
-          description="Selected projects across web development, AI UGC, design and mobile — hover a card, open a live site, or click through to the full story."
+          index="04"
+          kicker="Projects"
+          title="Selected work"
+          description="A mix of systems tooling, Go programs, web applications and design work. Each card links to a short project note."
+          align="left"
         />
 
-        {featured.length === 0 ? (
+        {projects.length === 0 ? (
           <p className="text-center font-mono text-sm uppercase tracking-[0.2em] text-muted-foreground">
             Projects coming soon.
           </p>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map((project, i) => (
-                <ProjectCard key={project.id} project={project} index={i} />
+            <div className="mb-7 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+              {FILTERS.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setFilter(item)}
+                  aria-pressed={filter === item}
+                  className={cn(
+                    "rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors",
+                    filter === item
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border/70 bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
+                  )}
+                >
+                  {item}
+                </button>
               ))}
             </div>
 
-            <motion.div
-              variants={fadeInUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.5 }}
-              className="mt-12 flex justify-center"
-            >
-              <Link
-                href="/projects"
-                className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-7 font-mono text-sm uppercase tracking-[0.15em] transition-colors hover:border-primary/50 hover:text-primary"
-              >
+            <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {visible.map((project, index) => (
+                <ProjectCard key={project.id} project={project} index={index} />
+              ))}
+            </motion.div>
+
+            <div className="mt-10 flex justify-center">
+              <Link href="/projects" className="action-secondary">
                 View all projects <ArrowRight className="h-4 w-4" />
               </Link>
-            </motion.div>
+            </div>
           </>
         )}
       </div>

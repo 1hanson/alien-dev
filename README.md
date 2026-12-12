@@ -1,6 +1,6 @@
-# ALIEN.DEV — Portfolio & Admin CMS
+# ALIEN DEV WORKS — Portfolio & Admin CMS
 
-Next.js 16 portfolio for **Hanson Nuertey** ("ALIEN.DEV"): AI Developer, Web Developer, Prompt Engineer & Designer. A public marketing site plus a password-protected admin CMS backed by Supabase (Postgres + Auth + Storage).
+Next.js 16 portfolio for **Hanson Nuertey** (ALIEN DEV WORKS): Full Stack Developer, Linux System Administrator and Go Developer, with an interest in networking, design and AI content. A public portfolio site plus a password-protected admin CMS backed by Supabase (Postgres + Auth + Storage).
 
 ## Tech stack
 
@@ -59,7 +59,7 @@ See `.env.local.example`. Summary:
 
 ## Other endpoints
 
-- `POST /api/contact` — validates + rate-limits (in-memory + 60s DB backstop) the contact form, inserts into `contact_messages`, emails `CONTACT_EMAIL` via Resend.
+- `POST /api/contact` — validates + rate-limits (in-memory + 60s DB backstop) contact messages, inserts into `contact_messages`, and emails `CONTACT_EMAIL` via Resend. This backend requires configured Supabase and Resend credentials; the public pages currently use direct email/WhatsApp links instead of rendering the form.
 - `POST /api/admin/upload` — admin-only image upload (`project-images` bucket), max 4 MB, AVIF/JPEG/PNG/WebP.
 
 ## Scripts
