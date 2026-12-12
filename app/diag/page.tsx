@@ -1,9 +1,19 @@
+import type { Metadata } from "next"
 import { headers } from "next/headers"
+import { notFound } from "next/navigation"
+
 import { createPublicClient } from "@/lib/supabase/public"
 
 export const dynamic = "force-dynamic"
 
+export const metadata: Metadata = {
+  title: "Device Diagnostic",
+  robots: { index: false, follow: false },
+}
+
 export default async function DiagPage() {
+  if (process.env.NODE_ENV === "production") notFound()
+
   const h = await headers()
   const ua = h.get("user-agent") ?? "unknown"
   const secChUa = h.get("sec-ch-ua") ?? null

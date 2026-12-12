@@ -5,6 +5,10 @@ export const dynamic = "force-dynamic"
 export const maxDuration = 10
 
 export async function POST(request: Request) {
+  if (process.env.NODE_ENV === "production") {
+    return Response.json({ error: "Not found." }, { status: 404 })
+  }
+
   const body = await request.json().catch(() => null)
   if (!body || typeof body !== "object") {
     return Response.json({ error: "Invalid diagnostic." }, { status: 400 })
