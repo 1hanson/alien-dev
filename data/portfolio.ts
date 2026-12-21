@@ -18,29 +18,30 @@ import type {
   Skill,
   SkillPageCategory,
   SkillProjectConnection,
-} from "@/data/types"
+} from "@/data/types";
 
-const STAMP = "2026-01-01T00:00:00Z"
+const STAMP = "2026-01-01T00:00:00Z";
 
-export const BRAND_NAME = "ALIEN DEV WORKS"
+export const BRAND_NAME = "ALIEN DEV WORKS";
 
 export const HERO_COPY = {
   eyebrow: "Technology · Systems · Creativity",
   title: "FULL STACK DEVELOPER | LINUX SYSTEM ADMINISTRATOR | GO DEVELOPER",
-  subtitle: "Building software. Managing systems. Creating digital experiences.",
+  subtitle:
+    "Building software. Managing systems. Creating digital experiences.",
   description:
     "I'm a technology enthusiast and developer focused on building modern web applications, developing software with Go, Linux system administration, networking and creative digital solutions. I enjoy solving problems and turning ideas into practical technology.",
-} as const
+} as const;
 
 export const SITE_DESCRIPTION =
-  "ALIEN DEV WORKS — Hanson Nuertey is a full stack developer, Linux system administrator and Go developer building software, web applications and digital experiences."
+  "ALIEN DEV WORKS — Hanson Nuertey is a full stack developer, Linux system administrator and Go developer building software, web applications and digital experiences.";
 
 export const SOCIAL_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
   alt: `${BRAND_NAME} — Hanson Nuertey`,
-}
+};
 
 export const IDENTITY_ROLES = [
   "Full Stack Developer",
@@ -49,13 +50,13 @@ export const IDENTITY_ROLES = [
   "Graphic Designer",
   "AI Content Creator",
   "Prompt Engineer",
-] as const
+] as const;
 
 export const PROFILE_CARD_ROLES = [
   "Full Stack Developer",
   "Linux System Administrator",
   "Go Developer",
-] as const
+] as const;
 
 export const HERO_TECHNOLOGY_TAGS = [
   "GO",
@@ -64,25 +65,26 @@ export const HERO_TECHNOLOGY_TAGS = [
   "POSTGRESQL",
   "GIT",
   "NETWORKING",
-] as const
+] as const;
 
-export const PROFESSIONAL_IDENTITY = PROFILE_CARD_ROLES.join(" | ").toUpperCase()
+export const PROFESSIONAL_IDENTITY =
+  PROFILE_CARD_ROLES.join(" | ").toUpperCase();
 
 export const ABOUT_PARAGRAPHS = [
   "I'm Hanson Nuertey, a developer and technology enthusiast working across full-stack web development, Go software and Linux system administration. I build web applications, write practical command-line tools and work with servers, users, permissions and networks.",
   "My interests also cover computer networking, databases and software engineering, alongside graphic design, AI content creation and prompt engineering. I'm continuously learning and improving, and I like turning ideas into working, useful technology.",
-] as const
+] as const;
 
 export const ABOUT_INTRODUCTION_PARAGRAPHS = [
   "I'm Hanson Nuertey, a developer with a strong interest in software development, full stack web development and Go programming. My technical interests also cover Linux system administration, computer networking and the infrastructure that supports modern applications.",
   "I'm expanding my knowledge of infrastructure and cloud technology while building practical and creative digital solutions. I learn best by working through real problems and understanding how the different layers of a system connect.",
-] as const
+] as const;
 
 export const ABOUT_BACKGROUND_PARAGRAPHS = [
   "My interest in Information Technology led me towards software development. I enjoy understanding how applications are designed, how they run on a server and how the different parts of a system connect.",
   "My current development focus is full stack web development and Go, supported by SQL and API development. I'm growing my experience with Go through practical programs and command-line tools, and I'm also developing my experience with Linux system administration — working with the command line, shell scripting, users, permissions, filesystems and system monitoring.",
   "Networking and infrastructure have become a growing part of that work. My long-term direction is cloud engineering, and I'm building towards it by strengthening the fundamentals: TCP/IP, DNS, SSH, Linux-based infrastructure and server management.",
-] as const
+] as const;
 
 export const TECHNICAL_INTEREST_GROUPS = [
   {
@@ -116,16 +118,26 @@ export const TECHNICAL_INTEREST_GROUPS = [
     icon: "network",
     description:
       "Understanding how systems connect, communicate and are configured across a network.",
-    items: ["TCP/IP", "SSH", "DNS", "Networking Fundamentals", "Infrastructure"],
+    items: [
+      "TCP/IP",
+      "SSH",
+      "DNS",
+      "Networking Fundamentals",
+      "Infrastructure",
+    ],
   },
   {
     title: "Cloud Technology",
     icon: "cloud",
     description:
       "Developing the Linux, networking and server-management foundations needed for cloud engineering.",
-    items: ["Cloud Engineering", "Linux-based Infrastructure", "Server Management"],
+    items: [
+      "Cloud Engineering",
+      "Linux-based Infrastructure",
+      "Server Management",
+    ],
   },
-] as const
+] as const;
 
 export const PERSONAL_APPROACH = [
   {
@@ -149,11 +161,12 @@ export const PERSONAL_APPROACH = [
       "Strengthening the fundamentals across software, Linux, networking and infrastructure over time.",
   },
   {
-    title: "Exploring the relationship between software, networking and infrastructure",
+    title:
+      "Exploring the relationship between software, networking and infrastructure",
     description:
       "Exploring how the layers of a system work together, from application code to the server and the network.",
   },
-] as const
+] as const;
 
 export const SPECIALIZATIONS = [
   {
@@ -192,7 +205,7 @@ export const SPECIALIZATIONS = [
     description:
       "Creating AI-assisted content and visual assets through careful, structured prompting.",
   },
-] as const
+] as const;
 
 export const CANONICAL_SETTINGS_OVERRIDES: Partial<SiteSettings> = {
   site_name: BRAND_NAME,
@@ -204,7 +217,7 @@ export const CANONICAL_SETTINGS_OVERRIDES: Partial<SiteSettings> = {
   github_url: "https://github.com/1hanson",
   linkedin_url: "https://www.linkedin.com/in/hanson-nuertey-633b053b6",
   resume_url: "/resume.pdf",
-}
+};
 
 export const CANONICAL_PROFILE: Profile = {
   id: "public-profile",
@@ -222,13 +235,13 @@ export const CANONICAL_PROFILE: Profile = {
   availability_status: "Open to remote",
   created_at: STAMP,
   updated_at: STAMP,
-}
+};
 
 function makeSkill(
   name: string,
   category: string,
   icon: string,
-  displayOrder: number
+  displayOrder: number,
 ): Skill {
   return {
     id: `skill-${displayOrder}`,
@@ -240,7 +253,7 @@ function makeSkill(
     is_active: true,
     created_at: STAMP,
     updated_at: STAMP,
-  }
+  };
 }
 
 export const CANONICAL_SKILLS: Skill[] = [
@@ -254,10 +267,25 @@ export const CANONICAL_SKILLS: Skill[] = [
   makeSkill("Linux Command Line", "Linux System Administration", "terminal", 6),
   makeSkill("Shell Scripting", "Linux System Administration", "shell", 7),
   makeSkill("Vim and Nano", "Linux System Administration", "file-code", 8),
-  makeSkill("User and Permission Management", "Linux System Administration", "shield", 9),
-  makeSkill("File System Management", "Linux System Administration", "folder", 10),
+  makeSkill(
+    "User and Permission Management",
+    "Linux System Administration",
+    "shield",
+    9,
+  ),
+  makeSkill(
+    "File System Management",
+    "Linux System Administration",
+    "folder",
+    10,
+  ),
   makeSkill("System Monitoring", "Linux System Administration", "activity", 11),
-  makeSkill("Linux Configuration Management", "Linux System Administration", "settings", 12),
+  makeSkill(
+    "Linux Configuration Management",
+    "Linux System Administration",
+    "settings",
+    12,
+  ),
 
   makeSkill("OSI Model", "Networking", "network", 13),
   makeSkill("TCP/IP", "Networking", "route", 14),
@@ -271,8 +299,13 @@ export const CANONICAL_SKILLS: Skill[] = [
   makeSkill("Branding", "Creative Design", "pen-tool", 21),
 
   makeSkill("AI Content Creation", "Artificial Intelligence", "sparkles", 22),
-  makeSkill("Prompt Engineering", "Artificial Intelligence", "message-square", 23),
-]
+  makeSkill(
+    "Prompt Engineering",
+    "Artificial Intelligence",
+    "message-square",
+    23,
+  ),
+];
 
 export const SKILL_CATEGORY_ORDER = [
   "Programming",
@@ -281,13 +314,14 @@ export const SKILL_CATEGORY_ORDER = [
   "Networking",
   "Creative Design",
   "Artificial Intelligence",
-]
+];
 
 export const SKILLS_PAGE_CATEGORIES: SkillPageCategory[] = [
   {
     title: "Programming",
     icon: "go",
-    description: "Core language and data work for software and backend projects.",
+    description:
+      "Core language and data work for software and backend projects.",
     featured: true,
     skills: [
       { name: "Go (Golang)", status: "applied", emphasis: true },
@@ -338,7 +372,8 @@ export const SKILLS_PAGE_CATEGORIES: SkillPageCategory[] = [
   {
     title: "Cloud & Infrastructure",
     icon: "cloud",
-    description: "Server infrastructure and the foundations for cloud engineering.",
+    description:
+      "Server infrastructure and the foundations for cloud engineering.",
     note: "Cloud Engineering is an area of active development and professional interest, not an established expertise claim.",
     skills: [
       { name: "Cloud Engineering", status: "developing" },
@@ -359,7 +394,7 @@ export const SKILLS_PAGE_CATEGORIES: SkillPageCategory[] = [
       { name: "Prompt Engineering", status: "applied" },
     ],
   },
-]
+];
 
 export const FEATURED_TECHNICAL_STACK: FeaturedStackItem[] = [
   {
@@ -394,7 +429,7 @@ export const FEATURED_TECHNICAL_STACK: FeaturedStackItem[] = [
     icon: "network",
     description: "TCP/IP, DNS, HTTP/HTTPS and connected systems.",
   },
-]
+];
 
 export const SKILL_PROJECT_CONNECTIONS: SkillProjectConnection[] = [
   { slug: "go-cli-task-tracker", skills: ["Go", "CLI"] },
@@ -405,16 +440,19 @@ export const SKILL_PROJECT_CONNECTIONS: SkillProjectConnection[] = [
   { slug: "log-archive-tool", skills: ["Linux", "Bash", "tar", "gzip"] },
   { slug: "ecommerce-sales-analysis", skills: ["SQL", "PostgreSQL"] },
   { slug: "bit-clash", skills: ["Go", "PostgreSQL", "API Development"] },
-  { slug: "bekind-hotel", skills: ["Frontend Development", "Responsive Web Design"] },
+  {
+    slug: "bekind-hotel",
+    skills: ["Frontend Development", "Responsive Web Design"],
+  },
   { slug: "prompt-to-design", skills: ["Visual Design", "Prompt Engineering"] },
-]
+];
 
 function makeService(
   title: string,
   description: string,
   icon: string,
   technologies: string[],
-  displayOrder: number
+  displayOrder: number,
 ): Service {
   return {
     id: `service-${displayOrder}`,
@@ -426,7 +464,7 @@ function makeService(
     is_active: true,
     created_at: STAMP,
     updated_at: STAMP,
-  }
+  };
 }
 
 export const CANONICAL_SERVICES: Service[] = [
@@ -435,44 +473,44 @@ export const CANONICAL_SERVICES: Service[] = [
     "Building responsive web applications from the interface through APIs and databases.",
     "web",
     ["React", "Next.js", "Tailwind CSS", "SQL"],
-    1
+    1,
   ),
   makeService(
     "Software Development with Go",
     "Writing command-line tools, services and backend programs with Go.",
     "go",
     ["Go", "CLI", "PostgreSQL"],
-    2
+    2,
   ),
   makeService(
     "Linux System Administration",
     "Working with Linux systems: users, permissions, filesystems, configuration and monitoring.",
     "terminal",
     ["Linux", "Bash", "SSH", "Monitoring"],
-    3
+    3,
   ),
   makeService(
     "Technical Support & Networking",
     "Troubleshooting connectivity, DNS, HTTP/HTTPS and SSH issues with a structured approach.",
     "network",
     ["TCP/IP", "DNS", "SSH", "HTTP/HTTPS"],
-    4
+    4,
   ),
   makeService(
     "Graphic Design",
     "Creating flyers, social graphics and brand visuals with a consistent visual language.",
     "palette",
     ["Photoshop", "Visual Design", "Branding"],
-    5
+    5,
   ),
   makeService(
     "AI Content Creation & Prompt Engineering",
     "Designing prompts and producing AI-assisted content and visual assets.",
     "sparkles",
     ["Prompt Engineering", "AI Content"],
-    6
+    6,
   ),
-]
+];
 
 export const SERVICE_PAGE_CATEGORIES: ServicePageCategory[] = [
   {
@@ -571,13 +609,19 @@ export const SERVICE_PAGE_CATEGORIES: ServicePageCategory[] = [
     badge: "Supporting",
     note: "A supporting creative capability, secondary to the core technical services.",
   },
-]
+];
 
 type ProjectInput = Omit<
   Project,
-  "id" | "slug" | "created_at" | "updated_at" | "problem" | "solution" | "outcome"
+  | "id"
+  | "slug"
+  | "created_at"
+  | "updated_at"
+  | "problem"
+  | "solution"
+  | "outcome"
 > &
-  Partial<Pick<Project, "problem" | "solution" | "outcome">>
+  Partial<Pick<Project, "problem" | "solution" | "outcome">>;
 
 function makeProject(slug: string, input: ProjectInput): Project {
   return {
@@ -589,7 +633,7 @@ function makeProject(slug: string, input: ProjectInput): Project {
     slug,
     created_at: STAMP,
     updated_at: STAMP,
-  }
+  };
 }
 
 export const CANONICAL_PROJECTS: Project[] = [
@@ -793,7 +837,8 @@ export const CANONICAL_PROJECTS: Project[] = [
   }),
   makeProject("bekind-flyers", {
     title: "BeKind Hotel Flyers",
-    short_description: "A brand flyer set designed for social, print and menu use.",
+    short_description:
+      "A brand flyer set designed for social, print and menu use.",
     description:
       "A brand flyer set for BeKind Hotel & Suites designed in Photoshop: a main promotional flyer, an offer flyer and a premium design.",
     features: ["Main flyer", "Offer flyer", "Premium design"],
@@ -808,7 +853,8 @@ export const CANONICAL_PROJECTS: Project[] = [
   }),
   makeProject("abena-foods-flyers", {
     title: "Abena Foods Flyers",
-    short_description: "A product cover and campaign flyer designed in Photoshop.",
+    short_description:
+      "A product cover and campaign flyer designed in Photoshop.",
     description:
       "A branding package for Abena Foods: a product cover and a campaign flyer built around strong, food-first visuals.",
     features: ["Product cover", "Campaign flyer"],
@@ -902,13 +948,54 @@ export const CANONICAL_PROJECTS: Project[] = [
     display_order: 13,
     is_active: true,
   }),
-]
+  makeProject("linux-server-automation", {
+    title: "Linux Server Automation",
+    short_description:
+      "A Linux server monitoring toolkit combining Bash scripts with a Go command-line application.",
+    description:
+      "A Linux system administration and automation project that combines Bash monitoring scripts with a Go CLI application. It provides a unified interface for monitoring CPU usage, memory, disk space, processes, system information, logs and overall server health.",
+    problem:
+      "System administrators often need to execute multiple commands to inspect server performance and health. Performing these checks individually can be repetitive and makes routine monitoring less efficient.",
+    solution:
+      "Developed a collection of Bash monitoring scripts and integrated them into a Go CLI application. The application provides commands for individual monitoring tasks and a combined server monitoring report, with script resolution, error handling and automated tests.",
+    outcome:
+      "A versioned Linux monitoring application (v1.0.0) demonstrating practical Bash scripting, Go development, Linux system administration and software testing.",
+    features: [
+      "CPU usage monitoring",
+      "Memory and RAM monitoring",
+      "Disk space monitoring and alerts",
+      "Running process monitoring",
+      "System information and uptime",
+      "System log monitoring",
+      "Server health assessment",
+      "Unified Go command-line interface",
+      "Script execution and error handling",
+      "Automated Go unit tests",
+    ],
+    category: "Linux / System Administration",
+    image_url: "",
+    live_url: "",
+    github_url: "https://github.com/1hanson/linux-server-automation",
+    technologies: [
+      "Go",
+      "Bash",
+      "Linux",
+      "Shell Scripting",
+      "System Monitoring",
+      "Git",
+      "GitHub",
+    ],
+    featured: false,
+    display_order: 14,
+    is_active: true,
+  }),
+];
 
 export const FEATURED_PROJECT_SLUGS = [
   "server-performance-stats",
   "go-cli-task-tracker",
   "bit-clash",
-] as const
+] as const;
 
 export const PROJECT_FILTER_ORDER: ProjectFilter[] = [
   "All Projects",
@@ -917,7 +1004,7 @@ export const PROJECT_FILTER_ORDER: ProjectFilter[] = [
   "Full Stack & Web",
   "Databases",
   "Creative Work",
-]
+];
 
 /**
  * Page-level presentation metadata for the Projects showcase.
@@ -944,6 +1031,14 @@ export const PROJECT_PAGE_META: Record<string, ProjectPageMeta> = {
     filterCategory: "Linux & Systems",
     summary:
       "A local production deployment of a Next.js application on Ubuntu WSL, with Nginx configured as a reverse proxy forwarding incoming HTTP requests to the Next.js server on port 3000.",
+  },
+  "linux-server-automation": {
+    displayCategory: "Linux / Go / Bash / System Administration",
+    filterCategory: "Linux & Systems",
+    summary:
+      "A Linux server monitoring toolkit combining Bash scripts with a Go CLI application to monitor CPU, memory, disk usage, processes, logs and overall server health.",
+    learning:
+      "Building this project strengthened my understanding of Linux system administration, Bash scripting, Go application development, process execution, error handling, automated testing and Git-based version control.",
   },
   "go-cli-task-tracker": {
     displayCategory: "Go / Software Development",
@@ -991,4 +1086,4 @@ export const PROJECT_PAGE_META: Record<string, ProjectPageMeta> = {
     displayCategory: "Graphic Design",
     filterCategory: "Creative Work",
   },
-}
+};
