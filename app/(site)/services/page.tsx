@@ -10,7 +10,7 @@ import type { Project } from "@/data/types"
 import { getProjects } from "@/lib/site"
 
 const DESCRIPTION =
-  "Technical and creative services from Hanson Nuertey of ALIEN DEV WORKS: full stack development, Go software, Linux system administration, networking and infrastructure, graphic design, and AI prompt engineering."
+  "Technical and creative services from Hanson Nuertey of ALIEN DEV WORKS: full stack development, Go software, Linux system administration, networking and infrastructure, and AI prompt engineering."
 
 export const metadata: Metadata = {
   title: "Services — Hanson Nuertey",

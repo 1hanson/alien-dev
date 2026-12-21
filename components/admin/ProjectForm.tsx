@@ -244,7 +244,6 @@ export function ProjectForm({ project }: ProjectFormProps) {
           <option value="Data / PostgreSQL" />
           <option value="Go / PostgreSQL" />
           <option value="Creative Design" />
-          <option value="Graphic Design" />
         </datalist>
 
         <div className="space-y-5 md:col-span-2">

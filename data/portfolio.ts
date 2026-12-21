@@ -47,7 +47,6 @@ export const IDENTITY_ROLES = [
   "Full Stack Developer",
   "Linux System Administrator",
   "Go Developer",
-  "Graphic Designer",
   "AI Content Creator",
   "Prompt Engineer",
 ] as const;
@@ -72,7 +71,7 @@ export const PROFESSIONAL_IDENTITY =
 
 export const ABOUT_PARAGRAPHS = [
   "I'm Hanson Nuertey, a developer and technology enthusiast working across full-stack web development, Go software and Linux system administration. I build web applications, write practical command-line tools and work with servers, users, permissions and networks.",
-  "My interests also cover computer networking, databases and software engineering, alongside graphic design, AI content creation and prompt engineering. I'm continuously learning and improving, and I like turning ideas into working, useful technology.",
+  "My interests also cover computer networking, databases and software engineering, alongside AI content creation and prompt engineering. I'm continuously learning and improving, and I like turning ideas into working, useful technology.",
 ] as const;
 
 export const ABOUT_INTRODUCTION_PARAGRAPHS = [
@@ -194,12 +193,6 @@ export const SPECIALIZATIONS = [
       "Understanding TCP/IP, DNS, SSH, HTTP/HTTPS and the fundamentals behind connected systems.",
   },
   {
-    icon: "palette",
-    title: "Graphic Design",
-    description:
-      "Creating flyers, social graphics and brand visuals with a clear, consistent visual language.",
-  },
-  {
     icon: "sparkles",
     title: "AI Content & Prompting",
     description:
@@ -294,7 +287,6 @@ export const CANONICAL_SKILLS: Skill[] = [
   makeSkill("HTTP/HTTPS", "Networking", "globe", 17),
   makeSkill("Networking Fundamentals", "Networking", "network", 18),
 
-  makeSkill("Graphic Design", "Creative Design", "palette", 19),
   makeSkill("Visual Design", "Creative Design", "image", 20),
   makeSkill("Branding", "Creative Design", "pen-tool", 21),
 
@@ -387,7 +379,6 @@ export const SKILLS_PAGE_CATEGORIES: SkillPageCategory[] = [
     icon: "sparkles",
     description: "Visual communication and prompt-driven creative work.",
     skills: [
-      { name: "Graphic Design", status: "applied" },
       { name: "Visual Design", status: "applied" },
       { name: "Branding", status: "applied" },
       { name: "AI Content Creation", status: "applied" },
@@ -497,13 +488,6 @@ export const CANONICAL_SERVICES: Service[] = [
     4,
   ),
   makeService(
-    "Graphic Design",
-    "Creating flyers, social graphics and brand visuals with a consistent visual language.",
-    "palette",
-    ["Photoshop", "Visual Design", "Branding"],
-    5,
-  ),
-  makeService(
     "AI Content Creation & Prompt Engineering",
     "Designing prompts and producing AI-assisted content and visual assets.",
     "sparkles",
@@ -578,21 +562,6 @@ export const SERVICE_PAGE_CATEGORIES: ServicePageCategory[] = [
     relatedProjectSlugs: ["server-performance-stats"],
     badge: "Developing",
     note: "Developing area grounded in Linux systems and networking fundamentals — not an enterprise networking claim.",
-  },
-  {
-    title: "Graphic Design",
-    icon: "palette",
-    description:
-      "Creating visual content and digital design assets with attention to clarity, consistency and branding.",
-    capabilities: [
-      "Graphic Design",
-      "Visual Communication",
-      "Branding",
-      "Digital Design",
-    ],
-    technologies: ["Photoshop", "Branding", "Visual Design"],
-    relatedProjectSlugs: ["bekind-flyers"],
-    badge: "Creative",
   },
   {
     title: "AI & Prompt Engineering",
@@ -762,7 +731,7 @@ export const CANONICAL_PROJECTS: Project[] = [
     ],
     category: "Web Development",
     image_url: "/projects/bekind.jpg",
-    live_url: "",
+    live_url: "https://bekind-hotel-suites.vercel.app/",
     github_url: "",
     technologies: ["React", "Tailwind CSS", "Responsive Design"],
     featured: true,
@@ -833,53 +802,6 @@ export const CANONICAL_PROJECTS: Project[] = [
     technologies: ["Prompt Engineering", "Photoshop", "Visual Design"],
     featured: false,
     display_order: 8,
-    is_active: true,
-  }),
-  makeProject("bekind-flyers", {
-    title: "BeKind Hotel Flyers",
-    short_description:
-      "A brand flyer set designed for social, print and menu use.",
-    description:
-      "A brand flyer set for BeKind Hotel & Suites designed in Photoshop: a main promotional flyer, an offer flyer and a premium design.",
-    features: ["Main flyer", "Offer flyer", "Premium design"],
-    category: "Graphic Design",
-    image_url: "/projects/bekind-flyers.jpg",
-    live_url: "",
-    github_url: "",
-    technologies: ["Photoshop", "Branding"],
-    featured: false,
-    display_order: 9,
-    is_active: true,
-  }),
-  makeProject("abena-foods-flyers", {
-    title: "Abena Foods Flyers",
-    short_description:
-      "A product cover and campaign flyer designed in Photoshop.",
-    description:
-      "A branding package for Abena Foods: a product cover and a campaign flyer built around strong, food-first visuals.",
-    features: ["Product cover", "Campaign flyer"],
-    category: "Graphic Design",
-    image_url: "/projects/abena-foods.jpg",
-    live_url: "",
-    github_url: "",
-    technologies: ["Photoshop", "Branding"],
-    featured: false,
-    display_order: 10,
-    is_active: true,
-  }),
-  makeProject("chow-heaven-flyers", {
-    title: "Chow Heaven Flyers",
-    short_description: "Menu, promo and combos flyers designed in Photoshop.",
-    description:
-      "A set of flyers for Chow Heaven: a menu flyer, a promo flyer and a combos flyer with appetizing, brand-consistent visuals.",
-    features: ["Menu flyer", "Promo flyer", "Combos flyer"],
-    category: "Graphic Design",
-    image_url: "/projects/chow-heaven-flyers.jpg",
-    live_url: "",
-    github_url: "",
-    technologies: ["Photoshop", "Branding"],
-    featured: false,
-    display_order: 11,
     is_active: true,
   }),
   makeProject("log-archive-tool", {
@@ -997,6 +919,17 @@ export const FEATURED_PROJECT_SLUGS = [
   "bit-clash",
 ] as const;
 
+/**
+ * Removed design-only projects. Kept here so legacy CMS rows with these
+ * slugs cannot reappear as public projects.
+ */
+export const REMOVED_PROJECT_SLUGS = [
+  "bekind-flyers",
+  "abena-foods-flyers",
+  "chow-heaven-flyers",
+  "glaish",
+] as const;
+
 export const PROJECT_FILTER_ORDER: ProjectFilter[] = [
   "All Projects",
   "Software Development",
@@ -1072,18 +1005,6 @@ export const PROJECT_PAGE_META: Record<string, ProjectPageMeta> = {
   },
   "prompt-to-design": {
     displayCategory: "Creative Design",
-    filterCategory: "Creative Work",
-  },
-  "bekind-flyers": {
-    displayCategory: "Graphic Design",
-    filterCategory: "Creative Work",
-  },
-  "abena-foods-flyers": {
-    displayCategory: "Graphic Design",
-    filterCategory: "Creative Work",
-  },
-  "chow-heaven-flyers": {
-    displayCategory: "Graphic Design",
     filterCategory: "Creative Work",
   },
 };

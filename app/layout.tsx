@@ -52,7 +52,6 @@ export const metadata: Metadata = {
     "Go developer",
     "software developer",
     "networking",
-    "graphic designer",
     "prompt engineer",
     "Accra Ghana developer",
   ],

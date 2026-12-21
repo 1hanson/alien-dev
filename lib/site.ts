@@ -14,7 +14,10 @@ import {
   CANONICAL_SERVICES,
   CANONICAL_SETTINGS_OVERRIDES,
   CANONICAL_SKILLS,
+  REMOVED_PROJECT_SLUGS,
 } from "@/data/portfolio";
+
+const removedProjectSlugs = new Set<string>(REMOVED_PROJECT_SLUGS);
 
 /**
  * Data helpers for the PUBLIC website.
@@ -122,7 +125,12 @@ export async function getProjects(): Promise<Project[]> {
   const stored = await getStoredProjects();
   const knownSlugs = new Set(CANONICAL_PROJECTS.map((project) => project.slug));
   const extra = stored
-    .filter((project) => project.slug && !knownSlugs.has(project.slug))
+    .filter(
+      (project) =>
+        project.slug &&
+        !knownSlugs.has(project.slug) &&
+        !removedProjectSlugs.has(project.slug),
+    )
     .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0));
 
   return [...CANONICAL_PROJECTS, ...extra];
@@ -171,6 +179,8 @@ async function findProject(slug: string): Promise<ProjectWithImages | null> {
 }
 
 export async function getProjectBySlug(slug: string): Promise<ProjectWithImages | null> {
+  if (removedProjectSlugs.has(slug)) return null;
+
   return findProject(slug);
 }
 

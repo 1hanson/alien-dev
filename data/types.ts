@@ -205,7 +205,6 @@ export type ProjectCategory =
   | "Data / PostgreSQL"
   | "Go / PostgreSQL"
   | "Creative Design"
-  | "Graphic Design"
   | "Design";
 
 export interface DashboardStats {

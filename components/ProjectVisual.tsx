@@ -8,7 +8,6 @@ const CATEGORY_ICON: Record<string, string> = {
   "Go / PostgreSQL": "go",
   "Web Development": "web",
   "Creative Design": "sparkles",
-  "Graphic Design": "palette",
   Design: "palette",
 }
 
