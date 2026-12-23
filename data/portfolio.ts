@@ -761,24 +761,39 @@ export const CANONICAL_PROJECTS: Project[] = [
     is_active: true,
   }),
   makeProject("wedding-invitation", {
-    title: "Wedding Invitation",
+    title: "Premium Wedding Invitation Website",
     short_description:
-      "A digital wedding invitation with a story, gallery, schedule and RSVP flow.",
+      "A bespoke, premium wedding invitation website crafted for one specific couple, with a countdown, story, gallery, event details and RSVP form.",
     description:
-      "A complete digital wedding invitation with a hero, the couple's story, a photo gallery, the event schedule and an RSVP flow, designed to feel personal and elegant on every device.",
+      "A bespoke, premium digital wedding invitation designed for one specific couple — not a reusable invitation platform or template. Built as a responsive, framework-free HTML, CSS and JavaScript site, it guides guests through a live wedding countdown, ceremony and reception information, the couple's story and wedding-day timeline, an optimized photo gallery with an interactive lightbox and an RSVP form. Scroll reveals and subtle desktop hero parallax are paired with accessibility and reduced-motion support.",
+    problem:
+      "The couple needed a single, elegant digital invitation tailored to their celebration that feels personal and works smoothly across desktop and mobile devices, rather than a generic invitation template.",
+    solution:
+      "Built a static, single-page invitation with couple-specific content, responsive desktop and mobile layouts, optimized responsive photography, an accessible gallery lightbox and a validated RSVP form, using plain HTML, CSS and JavaScript with no build step.",
+    outcome:
+      "A polished, couple-specific wedding invitation published on GitHub Pages, with a live countdown, event information, story and timeline, interactive photo gallery, RSVP form and reduced-motion support.",
     features: [
-      "Hero section",
-      "Couple story",
-      "Photo gallery",
-      "Schedule",
-      "RSVP flow",
-      "Fully responsive",
+      "Premium, couple-specific invitation experience",
+      "Responsive desktop and mobile layouts",
+      "Wedding countdown and event information",
+      "Couple story and event timeline",
+      "Optimized photo gallery and interactive lightbox",
+      "RSVP form",
+      "Scroll animations and subtle desktop hero parallax",
+      "Accessibility and reduced-motion support",
     ],
     category: "Web Development",
     image_url: "/projects/wedding.jpg",
     live_url: "https://1hanson.github.io/wedding-invitation/",
     github_url: "https://github.com/1hanson/wedding-invitation",
-    technologies: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+    technologies: [
+      "HTML",
+      "CSS",
+      "Vanilla JavaScript",
+      "Responsive Design",
+      "Accessibility",
+      "GitHub Pages",
+    ],
     featured: false,
     display_order: 7,
     is_active: true,
@@ -1002,6 +1017,10 @@ export const PROJECT_PAGE_META: Record<string, ProjectPageMeta> = {
   "wedding-invitation": {
     displayCategory: "Web Development",
     filterCategory: "Full Stack & Web",
+    summary:
+      "A bespoke, premium wedding invitation website built for one specific couple, with a live countdown, event information, couple story and timeline, optimized photo gallery, interactive lightbox and RSVP form.",
+    learning:
+      "Building this reinforced accessible, framework-free frontend craft: responsive desktop and mobile layouts, optimized responsive imagery, scroll-reveal animations with restrained desktop hero parallax, keyboard-friendly lightbox interactions and reduced-motion support.",
   },
   "prompt-to-design": {
     displayCategory: "Creative Design",
